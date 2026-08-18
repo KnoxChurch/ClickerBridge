@@ -1,0 +1,20 @@
+[Unit]
+Description=Presentation clicker bridge to VICREO Listener
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=clicker
+Group=clicker
+SupplementaryGroups=input
+ExecStart=/usr/bin/python3 /opt/clicker-bridge/clicker-listener-bridge.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
